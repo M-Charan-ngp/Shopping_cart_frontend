@@ -1,0 +1,5 @@
+1.Develop a frontend-only Supermarket Web App using Vue 3, Pinia, and Vue Router.
+2. Implement an Admin panel to manage products (add/edit/delete) and view orders with total earnings.
+3.Create a Customer view with mock login, product listing with category filter, and cart functionality.
+4.Enable checkout to place orders, reduce stock, save order details, and clear the cart.
+5.Use Pinia for state management (Products, Cart, Orders, Auth) with clean structure and responsive UI.
