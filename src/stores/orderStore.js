@@ -9,7 +9,7 @@ export const useOrderStore = defineStore('orders', () => {
   );
 
   const placeOrder = (order) => {
-    allOrders.value.push({ ...order, id: `ORD-${Date.now()}`, date: new Date() });
+    allOrders.value.push({ ...order, id: `${Date.now()}` });
   };
   const getOrdersByCustomerId = computed(() => {
     return (customerId) => allOrders.value.filter(order => order.customerId === customerId);

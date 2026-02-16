@@ -3,22 +3,20 @@ import { ref, computed } from 'vue';
 
 export const useCustomerStore = defineStore('customer', () => {
   const Users = [
-    { id: 'USR001', name: 'Charan', email: 'charan@gmail.com', password:"" },
-    { id: 'USR002', name: 'Sanjay', email: 'sanjay@gmail.com', password:"" }
+    { id: '1', name: 'Charan', email: 'charan@gmail.com', password:"" },
+    { id: '2', name: 'Sanjay', email: 'sanjay@gmail.com', password:"" }
   ];
 
   const user = ref(Users[0]); 
-  
   const cart = ref([]);
-
-  const isAdmin = computed(() => user.value?.role === 'admin');
-
   const cartTotal = computed(() => 
     cart.value.reduce((total, item) => total + (item.price * item.quantity), 0)
   );
-
+  const addUser = (user) => {
+    Users.value.push({...user, id: Date.now()})
+  }
   const addToCart = (product) => {
-    if (product.stock <= 0) return;
+    if (product.stock <= 0) return false;
         const existing = cart.value.find(item => item.id === product.id);
         if (existing) {
             if (existing.quantity < product.stock) {
@@ -46,9 +44,9 @@ export const useCustomerStore = defineStore('customer', () => {
 
   return { 
     user,
-    isAdmin, 
+    addUser,
     cart, 
-    cartTotal, 
+    cartTotal,
     addToCart, 
     removeFromCart, 
     clearCart,

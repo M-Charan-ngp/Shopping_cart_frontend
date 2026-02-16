@@ -7,6 +7,7 @@ defineProps({
   totalValue: Number
 });
 </script>
+
 <template>
   <v-card variant="outlined" class="mt-4">
     <v-card-title class="bg-grey-lighten-4 d-flex justify-space-between align-center text-center">
@@ -17,7 +18,6 @@ defineProps({
       <thead>
         <tr>
           <th>Order ID</th>
-          <th>Date</th>
           <th v-if="isAdmin">Customer ID</th>
           <th>Items</th>
           <th>Total</th>
@@ -26,7 +26,6 @@ defineProps({
       <tbody>
         <tr v-for="order in orders" :key="order.id">
           <td><code class="text-caption">{{ order.id }}</code></td>
-          <td>{{ order.date }}</td>
           <td v-if="isAdmin">{{ order.customerId }}</td>
           <td>
             <v-menu location="bottom">
@@ -47,6 +46,9 @@ defineProps({
         </tr>
         <tr v-if="orders.length === 0">
           <td colspan="5" class="text-center py-4 text-grey">No orders found.</td>
+        </tr>
+        <tr colspan="3" style="align-items: center;">
+            <td v-if="isAdmin" >Total Amount:  ₹{{ totalValue }}</td>
         </tr>
       </tbody>
     </v-table>

@@ -1,3 +1,14 @@
+<script setup>
+import { useRouter } from 'vuetify/lib/composables/router';
+defineProps({
+  product: Object
+});
+defineEmits(['add-to-cart']);
+</script>
+
+const logout = () => {
+  router.push('/');
+};
 <template>
   <v-card class="mx-auto flex-column d-flex" height="100%" elevation="2">
     <v-card-item>
@@ -8,19 +19,15 @@
     </v-card-item>
 
     <v-card-text class="flex-grow-1">
-      <div class="text-h6 text-success">₹{{ product.price.toFixed(2) }}</div>
-      <div :class="product.stock > 0 ? 'text-grey' : 'text-error'" class="text-caption">
-        {{ product.stock > 0 ? `${product.stock} in stock` : 'Out of Stock' }}
+      <div class="text-h6">₹{{ product.price.toFixed(2) }}</div>
+      <div :class="product.stock > 0 ? '' : 'text-error'" class="text-caption">
+        {{ product.stock > 0 ? `Quantity: ${product.stock}` : 'Out of Stock' }}
       </div>
     </v-card-text>
-
-    <v-divider></v-divider>
-
     <v-card-actions>
       <v-btn
         block
-        color="blue-darken-4"
-        prepend-icon="mdi-cart-plus"
+        color="blue"
         variant="elevated"
         :disabled="product.stock <= 0"
         @click="$emit('add-to-cart', product)"
@@ -30,10 +37,3 @@
     </v-card-actions>
   </v-card>
 </template>
-
-<script setup>
-defineProps({
-  product: Object
-});
-defineEmits(['add-to-cart']);
-</script>
